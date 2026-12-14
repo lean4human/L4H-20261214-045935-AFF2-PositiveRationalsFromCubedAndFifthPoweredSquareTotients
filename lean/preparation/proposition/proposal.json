@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Can every positive rational number $q$ be written",
+      "id": "positive-rationals",
+      "lean_fragment": "∀ q : ℚ, 0 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for some positive integers $m$ and $n$?",
+      "id": "positive-integer-witnesses",
+      "lean_fragment": "  ∃ m n : ℕ, 0 < m ∧ 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q = \\frac{\\varphi(m^2)^3}{\\varphi(n^2)^5}",
+      "id": "square-totient-quotient",
+      "lean_fragment": "    q = (Nat.totient (m ^ 2) : ℚ) ^ 3 / (Nat.totient (n ^ 2) : ℚ) ^ 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d33470086db0d271e204e835336e8bb13aa844a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition records the affirmative side of Question 3.1. For each positive rational q it requires positive integer witnesses m and n such that q is the cube of the totient of m squared divided in the rationals by the fifth power of the totient of n squared.",
+      "credit": "Weilin Zhang, Fengyuan Chen, Hongjian Li and Pingzhi Yuan posed the question on page fourteen of the first arXiv version. The cited Trureturing theorem gives an affirmative answer.",
+      "motivation": "The authors study which exponents allow these totient quotients to cover the positive rationals. They ask whether the cube of the totient of a square divided by the fifth power of the totient of another square has this property.",
+      "statement": "Can every positive rational number $q$ be written as the quotient below for some positive integers $m$ and $n$?\n\n$$\nq = \\frac{\\varphi(m^2)^3}{\\varphi(n^2)^5}\n$$",
+      "title": "Positive rationals as quotients of cubed and fifth-powered totients of squares"
+    },
+    "zh": {
+      "contribution": "每个正有理数都应有一对正整数见证。对两者平方分别求欧拉函数值，再把第一个值的三次幂除以第二个值的五次幂。",
+      "credit": "Weilin Zhang、Fengyuan Chen、Hongjian Li 和 Pingzhi Yuan 在论文第一版第十四页提出此问。所引 Trureturing 的定理给出肯定解答。",
+      "motivation": "作者研究哪些指数组合使欧拉函数幂的商覆盖全部正有理数，并询问分子的指数为三、分母的指数为五且两个欧拉函数都作用于平方时是否成立。",
+      "statement": "对每个正有理数 $q$，是否都存在正整数 $m$ 和 $n$，使下列等式成立？\n\n$$\nq = \\frac{\\varphi(m^2)^3}{\\varphi(n^2)^5}\n$$",
+      "title": "以平方的欧拉函数三次幂与五次幂之商表示正有理数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-045935-AFF2-PositiveRationalsFromCubedAndFifthPoweredSquareTotients",
+  "review_scope": {
+    "boundary_cases": "The paper allows m=1 and n=1. The target preserves these values with φ(1)=1 and imposes strict positivity to exclude zero witnesses. The implication limits the claim to positive q, including 1 and positive proper fractions. Since n²>0, φ(n²)>0 and the denominator is nonzero.",
+    "correspondence": {
+      "conclusion": "For each eligible q there exist positive m and n satisfying q = φ(m²)³/φ(n²)⁵. Squaring takes place inside each totient application and the outer powers are 3 in the numerator and 5 in the denominator.",
+      "correspondence": "Target.lean lines 4–6 express the ordered quantifiers and the exact quotient equality from the printed question. Its definition wishpool_target_prop is the closed proposition that would give an affirmative answer.",
+      "definitions": "Paper N is the positive integers. It corresponds to a Lean natural with a strict positivity condition. Nat.totient is Euler’s totient and is applied to each natural square before its value is cast to ℚ.",
+      "hypotheses": "The only input condition is q>0 for a rational q. The positive-integer conditions on m and n apply to the existential witnesses.",
+      "reviewer": "site-review-_FXEIP0HJjyvYLd2M8IMcgZd-CEypGm2N9mbExJ9rzg",
+      "scope": "This target covers Question 3.1, the fixed quadruple (3, 5, 2, 2). The three questions printed under Question 3.2 on page 15 concern a shifted square and have their own parameter and witness quantifiers.",
+      "source_statement": "arXiv:2502.18252v1 printed page 14, Section 3, Question 3.1, source.txt lines 879–883. Printed page 1, source.txt lines 28–29, supplies the convention for positive integers and the definition of Euler’s totient."
+    },
+    "dependencies": "The target imports Mathlib and uses its rational, natural and totient definitions. The candidate solution separately imports Trureturing at the fixed commit. The upstream theorem result derives the required witnesses from representWithNestedSupport, whose construction uses primes in dyadic intervals in reduced residue classes.",
+    "domains": "q ranges over ℚ with q>0. Each witness takes values in ℕ with 0<m and 0<n. Squares are computed in ℕ, and the outer powers and division are computed in ℚ.",
+    "nonvacuity": "For q=1, m=n=1 gives a witness pair. A nonunit example is q=1/4 with m=n=2, since φ(4)=2 and 2³/2⁵=1/4. For arbitrary q the proposition requires witnesses after q is given.",
+    "preparer": "site-publication-6d33470086db0d271e204e835336e8bb13aa844a",
+    "reviewer": "site-review-_FXEIP0HJjyvYLd2M8IMcgZd-CEypGm2N9mbExJ9rzg",
+    "source_sha256": "d1b4f0ccc9c416a44dedf5e9b3928636a38c6e2831979510bcebd74107133e39",
+    "target_digest": "7365d04718874762a9fea47c7c8c81d1104e6afa77372b64079dad9bae3537b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weilin Zhang",
+      "Fengyuan Chen",
+      "Hongjian Li",
+      "Pingzhi Yuan"
+    ],
+    "locator": "First arXiv version, Section Three, Question Three dot One, printed page fourteen. The positive integer convention is given on printed page one.",
+    "path": "README.md",
+    "prior_credit": "Zhang, Chen, Li and Yuan posed Question Three dot One in the first arXiv version. The fixed Trureturing Lean theorem gives the affirmative answer.",
+    "revision": "6d33470086db0d271e204e835336e8bb13aa844a",
+    "sha256": "d1b4f0ccc9c416a44dedf5e9b3928636a38c6e2831979510bcebd74107133e39"
+  },
+  "source_digest": "d1b4f0ccc9c416a44dedf5e9b3928636a38c6e2831979510bcebd74107133e39",
+  "sources": {
+    "README.md": {
+      "sha256": "d1b4f0ccc9c416a44dedf5e9b3928636a38c6e2831979510bcebd74107133e39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ q : ℚ, 0 < q →\n  ∃ m n : ℕ, 0 < m ∧ 0 < n ∧\n    q = (Nat.totient (m ^ 2) : ℚ) ^ 3 / (Nat.totient (n ^ 2) : ℚ) ^ 5\n)\n",
+    "state": "preparing",
+    "target_digest": "7365d04718874762a9fea47c7c8c81d1104e6afa77372b64079dad9bae3537b4"
+  },
+  "target_id": "proposition"
+}
