@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-045935-AFF2-PositiveRationalsFromCubedAndFifthPoweredSquareTotients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7365d04718874762a9fea47c7c8c81d1104e6afa77372b64079dad9bae3537b4",
+      "source": {
+        "revision": "6d33470086db0d271e204e835336e8bb13aa844a",
+        "path": "README.md",
+        "sha256": "d1b4f0ccc9c416a44dedf5e9b3928636a38c6e2831979510bcebd74107133e39",
+        "authors": [
+          "Weilin Zhang",
+          "Fengyuan Chen",
+          "Hongjian Li",
+          "Pingzhi Yuan"
+        ],
+        "locator": "First arXiv version, Section Three, Question Three dot One, printed page fourteen. The positive integer convention is given on printed page one.",
+        "prior_credit": "Zhang, Chen, Li and Yuan posed Question Three dot One in the first arXiv version. The fixed Trureturing Lean theorem gives the affirmative answer."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can every positive rational number $q$ be written as the quotient below for some positive integers $m$ and $n$?\n\n$$\nq = \\frac{\\varphi(m^2)^3}{\\varphi(n^2)^5}\n$$",
+          "title": "Positive rationals as quotients of cubed and fifth-powered totients of squares",
+          "value": "This question tests whether every positive rational has a totient quotient representation when the totients of the two squares are raised to the third and fifth powers respectively."
+        },
+        "zh": {
+          "statement": "对每个正有理数 $q$，是否都存在正整数 $m$ 和 $n$，使下列等式成立？\n\n$$\nq = \\frac{\\varphi(m^2)^3}{\\varphi(n^2)^5}\n$$",
+          "title": "以平方的欧拉函数三次幂与五次幂之商表示正有理数",
+          "value": "本题检验将两个平方的欧拉函数值分别取三次幂和五次幂后，所得商能否遍及所有正有理数。"
+        }
+      }
+    }
+  }
 }
