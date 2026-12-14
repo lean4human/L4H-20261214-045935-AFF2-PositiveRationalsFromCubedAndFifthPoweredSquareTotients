@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The antecedent applies to q=1 and any positive proper fraction, and fails for zero and negative rationals.",
+      "clause": "positive-rationals",
+      "conclusion": "Every q in that domain has witnesses giving the paper’s quotient.",
+      "definitions": "ℚ is the rational number type. The relation 0 < q expresses positive rational.",
+      "dependencies": "The meaning of the binder and positivity uses Mathlib’s rationals and their order.",
+      "hypotheses": "There is no further restriction on q within the positive rationals.",
+      "nonvacuity": "Both 1 and 1/4 satisfy the antecedent. Each requires witnesses for the representation.",
+      "quantifiers": "The word every quantifies q universally, before the witness quantifiers. The Lean binder universally ranges over rationals and its implication imposes the stated domain.",
+      "scope_and_credit": "This is the universal domain of Question 3.1 on printed page 14, posed by Zhang, Chen, Li and Yuan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjunction excludes zero for either witness and permits either witness to be 1. Equal witnesses are allowed.",
+      "clause": "positive-integer-witnesses",
+      "conclusion": "The two positive witnesses are required to satisfy the quotient equality in the final conjunct.",
+      "definitions": "The convention on printed page 1 defines N as the positive integers. Lean’s ℕ includes zero, so the two conjuncts implement that convention.",
+      "dependencies": "The source convention is printed page 1, source.txt lines 28–29. The target encodes it with natural-number inequalities.",
+      "hypotheses": "The two strict positivity conditions are witness requirements. The source imposes no coprimality, distinctness or prime-support relation on m and n.",
+      "nonvacuity": "The choice m=n=1 represents q=1, showing that the allowed endpoint occurs.",
+      "quantifiers": "For each q satisfying the antecedent, m and n are existentially quantified together and can depend on q.",
+      "scope_and_credit": "The fixed prior result yields these witnesses and internally uses a stronger prime-support statement. The frozen witness conditions are exactly those of Question 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 gives denominator 1. The formula stays defined for every allowed n and supports noninteger values such as 1/4.",
+      "clause": "square-totient-quotient",
+      "conclusion": "The square m² occurs inside the numerator totient and that value is cubed. The square n² occurs inside the denominator totient and that value is raised to the fifth power.",
+      "definitions": "The paper defines φ(a) by counting positive integers at most a that are coprime to a. Nat.totient on natural squares implements φ, with results embedded into ℚ before taking powers and division.",
+      "dependencies": "The target uses Nat.totient and rational arithmetic from Mathlib. The supplied proof adapter applies D5.S3.Arith.Factorization.ZhangTotientQuotient.result, whose declaration at lines 757–761 has the same equality and positive witnesses.",
+      "hypotheses": "Both totient arguments are positive because m and n are positive. Positivity of φ at n² guarantees a nonzero rational denominator.",
+      "nonvacuity": "With m=n=2, φ(4)=2 and the quotient is 2³/2⁵. The requested orientation and different exponents affect the result even for equal witnesses.",
+      "quantifiers": "The equality is the final conjunct under the existential pair for each positive q.",
+      "scope_and_credit": "The formula is the printed page 14 question. The registration and bilingual references credit Zhang, Chen, Li and Yuan for the question and Trureturing for the pinned prior answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d46e67413b816ff0d2066d0f2e72962fc01099dbae2ad2752137e7a9a11253f",
+  "repository": "lean4human/L4H-20261214-045935-AFF2-PositiveRationalsFromCubedAndFifthPoweredSquareTotients",
+  "reviewer_operation": "site-review-_FXEIP0HJjyvYLd2M8IMcgZd-CEypGm2N9mbExJ9rzg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed PDF and text agree on the title, authors and conventions on printed page 1, Theorem 1.2 on page 2, the definition of Γ on page 11 and the questions on pages 14–15. Their SHA-256 values match scope.json. With (a, b, r, s) = (3, 5, 2, 2), gcd(ar, bs)=2 and a,b are odd, the case motivating Question 3.1. Every displayed quotient is positive, so the universal representation in the question is the coverage assertion for this quadruple. The distinct page 15 questions ask for a pair k,l fixed before q for a given nonsquare integer t, for all positive rationals at the fixed parameters t=−1 and k=l=1, and for 2 raised to every positive integer w at those same parameters. The frozen manuscript reproduces the English publication text and the same-revision admin content agrees with the English and Chinese publication request. The specified KaTeX 0.19.1 renderer rendered all 20 formula occurrences in each bilingual input with zero errors or warnings, including the identical display equation in both languages. The digest of the exact frozen Target.lean bytes matches the original review entry.",
+  "source_digest": "d1b4f0ccc9c416a44dedf5e9b3928636a38c6e2831979510bcebd74107133e39",
+  "target_id": "proposition"
+}
